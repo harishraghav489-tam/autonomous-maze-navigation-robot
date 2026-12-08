@@ -1,0 +1,77 @@
+# Phase 4: Tabular Q-Learning Training Configuration
+
+hyperparameters:
+  alpha: 0.1
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_min: 0.10
+  epsilon_decay: 0.995
+  episodes: 500
+  max_steps: 300
+  seed: 42
+  checkpoint_interval: 50
+
+# Curriculum stages (only reuse Q-table when state_mode, num_states, num_actions match)
+stages:
+  stage1_basic:
+    description: "Basic world obstacle avoidance & goal reaching"
+    gz_world_name: "basic_world"
+    state_mode: "sensor"
+    spawn_poses:
+      - [0.0, 0.0, 0.0]
+    goal_xy: [3.5, 2.5]
+
+  stage2_simple_pose_grid:
+    description: "Fixed simple maze validation using pose_grid state"
+    gz_world_name: "simple_maze"
+    state_mode: "pose_grid"
+    spawn_poses:
+      - [-3.5, -3.5, 0.0]
+    goal_xy: [3.5, 3.5]
+    goal_poses:
+      - [3.5, 3.5]
+      - [3.5, 3.5]
+      - [3.5, 0.0]
+      - [2.6, 2.5]
+      - [3.5, -2.0]
+
+  stage3_simple_sensor:
+    description: "Simple maze with goal-oriented 360-deg LiDAR + full-maze multi-start exploration"
+    gz_world_name: "simple_maze"
+    state_mode: "sensor"
+    spawn_poses:
+      - [-3.5, -3.5, 0.0]
+      - [-3.5, -3.5, 1.5708]
+      - [-1.5, -3.5, 0.0]
+      - [2.5, -3.5, 0.0]
+      - [3.5, -3.5, 1.5708]
+      - [3.5, -1.5, 1.5708]
+      - [0.5, -1.5, 3.1416]
+      - [2.6, 0.5, 1.5708]
+      - [2.6, 1.5, 0.0]
+      - [3.5, 2.2, 1.5708]
+    goal_xy: [3.5, 3.5]
+    goal_poses:
+      - [3.5, 3.5]
+      - [3.5, 3.5]
+      - [3.5, 0.0]
+      - [2.6, 2.5]
+      - [3.5, -2.0]
+
+  stage4_complex_randomized:
+    description: "Complex maze with varied start poses & orientations"
+    gz_world_name: "complex_maze"
+    state_mode: "sensor"
+    spawn_poses:
+      - [-4.5, -4.5, 0.0]
+      - [-4.5, -4.5, 1.5708]
+      - [-4.5, 0.0, 1.5708]
+    goal_xy: [4.5, 4.5]
+
+  stage5_unseen_eval:
+    description: "Evaluation on unseen maze layout without further training"
+    gz_world_name: "complex_maze"
+    state_mode: "sensor"
+    spawn_poses:
+      - [-4.5, -4.5, 0.0]
+    goal_xy: [4.5, 4.5]

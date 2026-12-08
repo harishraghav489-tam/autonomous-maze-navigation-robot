@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Configurable Robot Parameters (adaptable to 4-wheel skid-steer or physical Pi robot) -->
+  <xacro:property name="robot_name" value="maze_bot" />
+
+  <!-- Chassis dimensions (meters) & mass (kg) -->
+  <xacro:property name="chassis_length" value="0.30" />
+  <xacro:property name="chassis_width"  value="0.24" />
+  <xacro:property name="chassis_height" value="0.08" />
+  <xacro:property name="chassis_mass"   value="2.5" />
+  <xacro:property name="chassis_z_offset" value="0.02" />
+
+  <!-- Driven wheel parameters -->
+  <xacro:property name="wheel_radius"     value="0.05" />
+  <xacro:property name="wheel_width"      value="0.03" />
+  <xacro:property name="wheel_separation" value="0.28" />
+  <xacro:property name="wheel_mass"       value="0.25" />
+  <xacro:property name="wheel_x_offset"   value="0.0" />
+
+  <!-- Supporting caster wheels (front & rear for pitch stability) -->
+  <xacro:property name="caster_radius"   value="0.025" />
+  <xacro:property name="caster_mass"     value="0.10" />
+  <xacro:property name="caster_x_offset" value="0.11" />
+  <xacro:property name="caster_z_offset" value="${-(wheel_radius - caster_radius)}" />
+
+  <!-- Sensor mounting positions relative to base_link -->
+  <xacro:property name="lidar_radius"   value="0.035" />
+  <xacro:property name="lidar_length"   value="0.04" />
+  <xacro:property name="lidar_mass"     value="0.15" />
+  <xacro:property name="lidar_x_offset" value="0.04" />
+  <xacro:property name="lidar_z_offset" value="0.08" />
+
+  <xacro:property name="imu_size"       value="0.02" />
+  <xacro:property name="imu_mass"       value="0.02" />
+  <xacro:property name="imu_z_offset"   value="0.02" />
+
+  <!-- Movement limits (used by Gazebo DiffDrive plugin) -->
+  <xacro:property name="max_linear_vel"    value="0.60" />
+  <xacro:property name="max_angular_vel"   value="1.80" />
+  <xacro:property name="max_linear_accel"  value="1.00" />
+  <xacro:property name="max_angular_accel" value="3.00" />
+  <xacro:property name="odom_pub_freq"     value="30" />
+
+  <!-- LiDAR configuration -->
+  <xacro:property name="lidar_samples"     value="360" />
+  <xacro:property name="lidar_update_rate" value="10" />
+  <xacro:property name="lidar_min_range"   value="0.12" />
+  <xacro:property name="lidar_max_range"   value="10.0" />
+
+  <!-- IMU configuration -->
+  <xacro:property name="imu_update_rate"   value="50" />
+
+  <!-- Inertia Macros -->
+  <xacro:macro name="box_inertia" params="m x y z">
+    <inertia
+      ixx="${(m/12.0) * (y*y + z*z)}" ixy="0.0" ixz="0.0"
+      iyy="${(m/12.0) * (x*x + z*z)}" iyz="0.0"
+      izz="${(m/12.0) * (x*x + y*y)}" />
+  </xacro:macro>
+
+  <xacro:macro name="cylinder_inertia" params="m r h">
+    <inertia
+      ixx="${(m/12.0) * (3*r*r + h*h)}" ixy="0.0" ixz="0.0"
+      iyy="${(m/12.0) * (3*r*r + h*h)}" iyz="0.0"
+      izz="${(m/2.0) * (r*r)}" />
+  </xacro:macro>
+
+  <xacro:macro name="sphere_inertia" params="m r">
+    <inertia
+      ixx="${(2.0/5.0) * m * r * r}" ixy="0.0" ixz="0.0"
+      iyy="${(2.0/5.0) * m * r * r}" iyz="0.0"
+      izz="${(2.0/5.0) * m * r * r}" />
+  </xacro:macro>
+
+</robot>

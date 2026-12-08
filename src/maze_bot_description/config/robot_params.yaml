@@ -1,0 +1,28 @@
+# Default simulation & robot reference parameters (for launch & future sim-to-real alignment)
+robot:
+  name: "maze_bot"
+  chassis_length: 0.30
+  chassis_width: 0.24
+  chassis_height: 0.08
+  chassis_mass: 2.5
+  wheel_radius: 0.05
+  wheel_width: 0.03
+  wheel_separation: 0.28
+  wheel_mass: 0.25
+  caster_radius: 0.025
+  caster_mass: 0.10
+  max_linear_velocity: 0.60
+  max_angular_velocity: 1.80
+  max_linear_acceleration: 1.00
+  max_angular_acceleration: 3.00
+
+sensors:
+  lidar:
+    samples: 360
+    min_angle: -3.14159265
+    max_angle: 3.14159265
+    min_range: 0.12
+    max_range: 10.0
+    update_rate: 10
+  imu:
+    update_rate: 50

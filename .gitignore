@@ -1,0 +1,13 @@
+/build/
+/install/
+/log/
+/artifacts/
+/PROJECT_CONTEXT.md
+/reference.webm
+/teleop-reference.mp4
+/trained.png
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
