@@ -38,7 +38,7 @@ This repository implements the simulation phase of the maze robot project. A dif
 | Vaishnavi P | 7376252BT216 | Participant |
 | Muhammad Zaid S | 7376242AL157 | Participant |
 | Adnaam Fahad F | 7376242AL104 | Participant |
-| Pragathi P | 7376241MZ134 | Participant |
+| ILLAMATHI M | 7376251IT185 | Participant (Information Technology) |
 
 ## How to Run
 
